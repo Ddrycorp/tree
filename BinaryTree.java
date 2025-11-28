@@ -91,6 +91,30 @@ public class BinaryTree<E> implements AbstractBinaryTree<E> {
         forEachInOrder(System.out::println);
     }
 
+    public String prettyPrintWithSlashes() {
+        StringBuilder sb = new StringBuilder();
+        buildPrettyString(this, sb, "", false, true);
+        return sb.toString();
+    }
+
+    private void buildPrettyString(BinaryTree<E> node, StringBuilder sb, String prefix, boolean isLeft, boolean isRoot) {
+        if (node == null) return;
+
+        if (node.right != null) {
+            buildPrettyString(node.right, sb, prefix + (isRoot ? "    " : isLeft ? "│   " : "    "), false, false);
+        }
+
+        sb.append(prefix);
+        if (!isRoot) {
+            sb.append(isLeft ? "\\-- " : "/-- ");
+        }
+        sb.append(node.key).append("\n");
+
+        if (node.left != null) {
+            buildPrettyString(node.left, sb, prefix + (isRoot ? "    " : isLeft ? "    " : "│   "), true, false);
+        }
+    }
+
     @Override
     public String toString(){
         return key.toString();

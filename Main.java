@@ -8,6 +8,7 @@ public class Main {
                 BinaryTree<>("B", new BinaryTree<>("D"), new BinaryTree<>("E")),
                 new BinaryTree<>("C", new BinaryTree<>("F"), new BinaryTree<>("G")));
         System.out.println(tree.asIndentedPreOrder(2));
+        System.out.println(tree.prettyPrintWithSlashes());
         System.out.println(tree.preOrder());
         System.out.println(tree.inOrder());
         System.out.println(tree.postOrder());
